@@ -149,21 +149,21 @@ namespace MovieTheatre
                 foreach (KeyValuePair<int, List<Movie>> kvp in Screenings)
 
                 {
-
-                    List<Movie> list = kvp.Value;
-
-                    foreach (Movie movie in list)
-
+                    if (kvp.Key == roomId)
                     {
+                        List<Movie> list = kvp.Value;
 
-                        if (kvp.Key == roomId)
+                        foreach (Movie movie in list)
 
                         {
 
-                            Console.WriteLine($"{roomId}-s teremben vetített filmek: {movie.Title}");
+                            {
+
+                                Console.WriteLine($"{roomId}-s teremben vetített filmek: {movie.Title}");
+
+                            }
 
                         }
-
                     }
 
                 }
