@@ -12,8 +12,8 @@ namespace MovieTheatre
         public int Length { get; set; }
         public int PubYear { get; set; }
 
-        public Movie(string title, int length, int pubYear) 
-        { 
+        public Movie(string title, int length, int pubYear)
+        {
             Title = title;
             Length = length;
             PubYear = pubYear;
