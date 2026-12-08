@@ -85,13 +85,34 @@
 
             #region Masodik feladat - átlag számítás
 
+            Console.WriteLine("Második feladat");
+
             /*
              * Írd ki a gyümölcsök átlag súlyát
              */
+            int gyumolcsokSzama = gyumolcsok.Count;
+            double osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszSuly += gy.Suly;
+            }
+            double atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok atlag sulya: {atlagSuly}");
+            Console.WriteLine($"A gyumolcsok atlag sulya: {Math.Round(atlagSuly, 2)}");
 
             /*
              * Írd ki a gyümölcsök átlag árát
              */
+            int gyumolcsokAr = gyumolcsok.Count;
+            double osszAr = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszAr += gy.Ar;
+            }
+            double atlagAr = osszAr / gyumolcsokAr;
+            Console.WriteLine($"A gyumolcsok atlag ara: {atlagAr}");
+            Console.WriteLine($"A gyumolcsok atlag ara: {Math.Round(atlagAr, 2)}");
+
 
             /*
              * Írd ki a piros gyümölcsök átlag árát
@@ -146,11 +167,43 @@
                 Változtasd meg 'jános' kedvenc gyümölcsét szilva-ra
              */
 
+            foreach (KeyValuePair<string, Gyumolcs> kvp in kedvencGyumolcs)
+            {
+                string nev = kvp.Key;
+                Gyumolcs kedvencGYumolcs = kvp.Value;
+
+                Console.WriteLine($"{nev} kedvenc gyumolcse {kedvencGYumolcs.Nev}");
+            }
+
+            Gyumolcs janosGyumolcse = kedvencGyumolcs["jános"];
+            Console.WriteLine($"János kedvenc gyümölcse: {janosGyumolcse.Nev}");
+
+            kedvencGyumolcs["jános"] = szilva;
+            Gyumolcs janosGyumolcse2 = kedvencGyumolcs["jános"];
+            Console.WriteLine($"János kedvenc gyümölcse: {janosGyumolcse2.Nev}");
+
             /*
                 Írd ki azoknak az embereknek a nevét, kedvenc gyümölcsének nevét és súlyát, akiknek a kedvenc gyümölcse 0.5 súly fölött van
                 Írd ki, hogy mi 'géza a kedvenc gyümölcse (neve és súlya)
                 Vedd fel 'ödön'-t a dictionary-be és legyen a kedvencs gyümölcse az alma
              */
+
+            /*
+            * Írd ki azon emberek nevét , kedvenc gyümölcsének nevét, színét és árát
+            * akik kedvenc gyümölcse 'piros' ÉS az ára 90 fölött van
+            */
+
+
+            /* !!!!! Az egészet egy for/foreach ciklussal oldd meg:
+            * 
+            * Azok az emberek, akiknek a kedvenc gyümölcse 'piros':
+            *  - írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+            * Azok az emberek, akinek a kedvenc gyümölcse 'zöld'
+            *  - ha a gyümölcs súlya 0.5 alatt van: 
+            *      -  írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+            *  - ha a gyümölcs súlya 0.5 felett van: 
+            *      -  írd ki az ember nevét és a gyümölcs nevét és színét és árát
+            */
 
             #endregion
 
@@ -180,6 +233,9 @@
 
             #region Hetedik feladat - dictionary listával
             #endregion
+
+
         }
+
     }
 }
