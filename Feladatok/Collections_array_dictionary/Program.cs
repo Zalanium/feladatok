@@ -60,6 +60,16 @@
                 }
             }
             Console.WriteLine($"Legnehezebb: {heaviest.Name}, {heaviest.Weight} kg");
+
+            Dictionary<int, int> visitorCount = new Dictionary<int, int>()
+            {
+                [101] = 350,
+                [102] = 420,
+                [103] = 280,
+                [104] = 510,
+                [105] = 650,
+
+            };
         }
     }
 }
